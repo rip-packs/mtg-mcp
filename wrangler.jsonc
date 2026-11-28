@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mtg-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "mcp.rip-packs.app", "custom_domain": true }],
+  "durable_objects": {
+    "bindings": [{ "name": "SCRYFALL_COORDINATOR", "class_name": "ScryfallCoordinator" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ScryfallCoordinator"] }],
+  "upload_source_maps": true,
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": false,
+      "persist": true
+    },
+    "issues": {
+      "enabled": true
+    },
+    "traces": {
+      "enabled": false
+    }
+  }
+}
